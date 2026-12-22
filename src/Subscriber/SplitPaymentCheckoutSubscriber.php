@@ -8,6 +8,7 @@ use Nexi\Checkout\Configuration\ConfigurationProvider;
 use Nexi\Checkout\Lifecycle\PaymentMethodsInstaller;
 use Nexi\Checkout\PaymentMethods\PaymentMethodsFetcherInterface;
 use Nexi\Checkout\Struct\SplitPaymentDetailsStruct;
+use Shopware\Core\Framework\Adapter\Translation\AbstractTranslator;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPageLoadedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -20,6 +21,7 @@ class SplitPaymentCheckoutSubscriber implements EventSubscriberInterface
         private readonly ConfigurationProvider $configurationProvider,
         private readonly PaymentMethodsFetcherInterface $paymentMethodsFetcher,
         private readonly RouterInterface $router,
+        private readonly AbstractTranslator $translator,
     ) {
     }
 
@@ -108,10 +110,14 @@ class SplitPaymentCheckoutSubscriber implements EventSubscriberInterface
             }
 
             $name = $option['name'] ?? '';
+            $snippetKey = 'nexi-checkout.split.paymentMethod.' . $name;
+            $snippet = $this->translator->trans($snippetKey);
+            $hasSnippet = $snippet !== $snippetKey && $snippet !== '';
+
             if ($name !== '' && isset($availableSet[$name])) {
                 $subselections[] = [
                     'value' => $name,
-                    'label' => $name,
+                    'label' => $hasSnippet ? $snippet : $name,
                 ];
             }
         }
