@@ -272,6 +272,7 @@
             <argument type="service" id="Nexi\Checkout\Configuration\ConfigurationProvider"/>
             <argument type="service" id="Nexi\Checkout\PaymentMethods\PaymentMethodsFetcherInterface"/>
             <argument type="service" id="router"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Translation\Translator"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
